@@ -1,0 +1,25 @@
+# 원본 데이터 — 저장소에 올리지 않음
+데이터/
+*.xlsx
+*.xls
+*.csv
+
+# 이 프로젝트와 무관한 폴더
+1. 자기소개 웹/
+
+# 비밀값
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+secrets*
+
+# 파이썬·편집기
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
