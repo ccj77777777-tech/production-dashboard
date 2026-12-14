@@ -9,8 +9,8 @@
 | 2. 집계 | ✅ 완료 | 도구/make_dashboard.py, 결정 사항은 plan.md Q1~Q6 |
 | 3. HTML 생성 | ✅ 완료 | docs/index.html (단일 파일, 인라인 SVG, 외부 참조 0) |
 | 4. 검산 | ✅ 완료 | 도구/check_dashboard.py 2026-11-24 → 모두 통과 |
-| 5. git 초기화와 첫 커밋 | ⏸ 대기 | 저장소 이름 확인 필요 |
-| 6. GitHub Pages 공개 | ⬜ 미시작 | 계정 ShadowOfWind, 가상 데이터 확인됨 |
+| 5. git 초기화와 첫 커밋 | ✅ 완료 | 커밋 788d16f, 데이터/·자기소개 웹 제외 확인 |
+| 6. GitHub Pages 공개 | ✅ 완료 | https://ccj77777777-tech.github.io/production-dashboard/ (HTTP 200 확인) |
 
 ## 2026-11-24 결과 (파이썬 계산값)
 
@@ -31,6 +31,13 @@
 - 검산 스크립트: 원본 재계산 vs HTML 내장 데이터, 카드 문구, 이상값 로트, 관리기준 이탈, 외부 참조 검사
 - 확인 화면: Edge headless 데스크톱 폭 캡처로 확인. 휴대폰 폭은 headless 최소 창 폭 때문에 캡처로 확인하지 못함 → 실제 휴대폰에서 확인 필요
 
+## 공개 정보
+- 저장소: https://github.com/ccj77777777-tech/production-dashboard (공개, 설명에 '예쁜저장소')
+- 페이지: https://ccj77777777-tech.github.io/production-dashboard/
+- Pages 소스: main 브랜치 /docs
+- gh 로그인 계정: ccj77777777-tech (토큰은 Windows 자격 증명 저장소, 파일에 없음)
+- 커밋 작성자: ccj77777777-tech / GitHub noreply 이메일
+
 ## 다음 할 일
-- GitHub 저장소 이름 받기 → `.gitignore` 작성, `git init`, 첫 커밋 (데이터/ 제외 확인)
-- 원격 저장소 생성·push, Pages 설정(main /docs)
+- 다른 날짜 갱신: `python 도구/make_dashboard.py YYYY-MM-DD` → `python 도구/check_dashboard.py YYYY-MM-DD` → 커밋·push
+- 휴대폰에서 공개 페이지 화면 확인
