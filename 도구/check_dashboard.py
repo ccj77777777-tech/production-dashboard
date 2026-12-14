@@ -120,7 +120,31 @@ def main():
     if not ok:
         fails.append("관리기준 이탈")
 
-    print("[5] 단일 파일·외부 링크 없음")
+    print("[5] 로트 차트 — 기준일 생산실적 모든 행이 원본 값 그대로 있는지")
+    got_lots = [(l["로트"], l["계획량"], l["생산량"]) for l in shown["로트"]]
+    exp_lots = [(r["로트번호"], r["계획량(톤)"], r["생산량(톤)"]) for r in P]
+    ok = got_lots == exp_lots
+    print(f"  {'OK ' if ok else 'NG '} 로트 행 {len(exp_lots)}개 일치")
+    if not ok:
+        fails.append("로트 행")
+    missing = [l["로트"] for l in shown["로트"] if f'id="lot-{l["행"]}"' not in page]
+    print(f"  {'OK ' if not missing else 'NG '} 로트 행 모두 화면에 그려짐 {missing or ''}")
+    if missing:
+        fails.append(f"로트 행 표시 {missing}")
+
+    print("[6] 불량유형별 합계")
+    for key in ["전체"] + list(std):
+        exp_t = {}
+        for r in D:
+            if key == "전체" or r["라인"] == key:
+                exp_t[r["불량유형"]] = exp_t.get(r["불량유형"], 0) + r["불량중량(톤)"]
+        got_t = {t_["유형"]: t_["중량"] for t_ in shown["불량유형별"].get(key, [])}
+        ok = set(exp_t) == set(got_t) and all(abs(exp_t[k] - got_t[k]) < 1e-6 for k in exp_t)
+        print(f"  {'OK ' if ok else 'NG '} {key}: 검산 { {k: round(v, 4) for k, v in exp_t.items()} } / 화면 {got_t}")
+        if not ok:
+            fails.append(f"불량유형 {key}")
+
+    print("[7] 단일 파일·외부 링크 없음")
     ext = re.findall(r'(?:https?:)?//[\w.-]+\.\w+|<link\b|<img\b|@import|src=', page)
     ok = not ext
     print(f"  {'OK ' if ok else 'NG '} 외부 참조 {ext or '없음'}")
